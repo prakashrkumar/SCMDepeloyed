@@ -26,7 +26,8 @@ public class UserServiceImpl implements  UserService{
     private  Logger logger=LoggerFactory.getLogger(this.getClass());
   @Autowired 
     private  EmailService emailService; 
-    
+    @Autowired
+    private Helper helper;
 
     @Override
     public void deleteUser(String id) {
@@ -72,7 +73,7 @@ public class UserServiceImpl implements  UserService{
        String emailToken=UUID.randomUUID().toString();
        user.setEmailToken(emailToken);
          User savedUser= userRepo.save(user);
-      String emailLink=Helper.getLinkForEmailVerification(emailToken);
+      String emailLink=helper.getLinkForEmailVerification(emailToken);
       emailService.sendEmail(savedUser.getEmail(), "verify Account: smart contact Manager", emailLink);
       return savedUser;
     }
